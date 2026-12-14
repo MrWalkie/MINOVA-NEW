@@ -79,6 +79,9 @@ section{padding:96px 0;border-top:1px solid var(--line)}
 .rank b{font:700 18px "Chakra Petch",sans-serif}
 .bar{height:44px;border-radius:10px;display:flex;align-items:center;padding:0 16px;color:#0a0620;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
 .rank.top .bar{box-shadow:0 0 28px rgba(240,171,252,.55)}
+.bar.sn{background:linear-gradient(90deg,#a855f7,#f0abfc,#38bdf8,#a855f7);background-size:300% 100%;animation:shimmer 6s linear infinite}
+b.sn{background:linear-gradient(90deg,#c084fc,#f0abfc,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes shimmer{to{background-position:300% 0}}
 .storeRow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:40px}
 .note{font-size:14px;color:var(--dim)}
 
@@ -255,15 +258,16 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
   const IP = "play.minovamc.net";
   const DISCORD_URL = "";                       // paste your invite, e.g. https://discord.gg/xxxx
   const STORE_URL = "https://store.minovamc.net";
+  // [name, perk, color, text color on the bar]
   const RANKS = [
-    ["VIP",       "Starter cosmetics",              "#c4b5fd"],
-    ["MVP",       "More cosmetics and /hat",        "#a78bfa"],
-    ["ASTRO",     "Name color and trails",          "#a855f7"],
-    ["LUNAR",     "Extra homes",                    "#9b6cf6"],
-    ["ECLIPSE",   "Particle effects",               "#7c8cf8"],
-    ["NEBULA",    "Bigger backpacks",               "#5aa6f8"],
-    ["NOVA",      "Exclusive pets",                 "#38bdf8"],
-    ["SUPERNOVA", "Everything, plus a glowing tag", "#f0abfc"]
+    ["VIP",       "Starter cosmetics",              "#4ade80", "#06210f"],
+    ["MVP",       "More cosmetics and /hat",        "#3b82f6", "#ffffff"],
+    ["ASTRO",     "Name color and trails",          "#fb923c", "#2a1003"],
+    ["LUNAR",     "Extra homes",                    "#f1f5f9", "#0a0620"],
+    ["ECLIPSE",   "Particle effects",               "#b91c1c", "#ffffff"],
+    ["NEBULA",    "Bigger backpacks",               "#facc15", "#2a2000"],
+    ["NOVA",      "Exclusive pets",                 "#a855f7", "#ffffff"],
+    ["SUPERNOVA", "Everything, plus a glowing tag", "sn",      "#0a0620"]
   ];
   // ======================
 
@@ -277,9 +281,11 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
   $("storeBtn").href = $("navStore").href = STORE_URL;
   if (DISCORD_URL) { const d = $("discordBtn"); d.href = DISCORD_URL; d.textContent = "Join our Discord"; d.classList.add("main"); }
 
-  $("ladder").innerHTML = RANKS.map(([n, perk, c], i) =>
-    `<div class="rank${i === RANKS.length - 1 ? " top" : ""}"><b style="color:${c}">${n}</b>` +
-    `<div class="bar" style="width:${30 + i * 10}%;background:${c}">${perk}</div></div>`).join("");
+  $("ladder").innerHTML = RANKS.map(([n, perk, c, t], i) => {
+    const sn = c === "sn";
+    return `<div class="rank${sn ? " top" : ""}"><b${sn ? ' class="sn"' : ` style="color:${c}"`}>${n}</b>` +
+      `<div class="bar${sn ? " sn" : ""}" style="width:${30 + i * 10}%;${sn ? "" : "background:" + c + ";"}color:${t}">${perk}</div></div>`;
+  }).join("");
 
   $("copyIp").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(IP); say("Copied " + IP); }
