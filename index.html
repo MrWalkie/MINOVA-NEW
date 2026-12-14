@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minova</title>
-<meta name="claude:search" content="Website for Minova, a space-themed Minecraft Java server network with a Lobby and a Survival world. Visitors copy the server address, see how many players are online, read about the servers, ranks and rules, and find the Discord and store. Dark starfield look with a glowing purple-to-cyan supernova.">
+<meta name="claude:search" content="Website for Minova, a space-themed Minecraft Java server network with a Lobby and a Survival world. Visitors copy the server address, see how many players are online, read about the servers, ranks and rules, and find the Discord and store. Retro pixel-art look with a blocky purple-to-cyan supernova on a starfield, chunky beveled buttons and XP-bar style rank meters.">
 <meta name="description" content="Minova is a space-themed Minecraft Java network. Join at play.minovamc.net.">
 <meta property="og:title" content="Minova Minecraft server">
 <meta property="og:description" content="Survival under a supernova sky. Join at play.minovamc.net">
@@ -12,98 +12,109 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07051a;--deep:#0d0a2b;--panel:#140f3a;--line:#2a2263;--ink:#ece9ff;--dim:#a9a3d6;--pur:#a855f7;--cy:#38bdf8;--hot:#f0abfc;--ok:#4ade80}
+:root{color-scheme:dark;--bg:#07051a;--deep:#0e0a2e;--panel:#17114a;--line:#2f2575;--ink:#eeeaff;--dim:#b3acdf;--pur:#a855f7;--cy:#38bdf8;--hot:#f0abfc;--ok:#4ade80;--px:4px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.05;margin:0}
-h2{font-size:clamp(32px,5vw,48px)}
-h3{font-size:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:none}
+h1,h2,h3{font-family:"Press Start 2P",monospace;font-weight:400;line-height:1.3;margin:0}
+h2{font-size:clamp(20px,3.4vw,32px)}
+h3{font-size:18px}
 p{margin:0}
 a{color:var(--cy)}
+img,canvas{image-rendering:pixelated}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{border-color:var(--cy)}
-.btn.main{background:linear-gradient(100deg,var(--pur),var(--cy));border:0;color:#0a0620}
-:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+
+/* pixel box: stepped corners via clip-path + inset bevel */
+.pbox{clip-path:polygon(0 var(--px),var(--px) var(--px),var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)))}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:0;background:var(--panel);color:var(--ink);font:400 13px/1 "Press Start 2P",monospace;text-decoration:none;cursor:pointer;box-shadow:inset 4px 4px 0 rgba(255,255,255,.18),inset -4px -4px 0 rgba(0,0,0,.45)}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{box-shadow:inset -4px -4px 0 rgba(255,255,255,.18),inset 4px 4px 0 rgba(0,0,0,.45)}
+.btn.main{background:var(--pur);color:#fff}
+.btn.cy{background:var(--cy);color:#06162e}
+:focus-visible{outline:4px solid var(--cy);outline-offset:4px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:rgba(7,5,26,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:#0b0826;border-bottom:4px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 22px "Chakra Petch",sans-serif}
-.logo img{width:36px;height:36px;image-rendering:pixelated}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:400 16px "Press Start 2P",monospace}
+.logo img{width:36px;height:36px}
 .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
-.links a{color:var(--dim);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;white-space:nowrap}
-.links a:hover{color:var(--ink);background:var(--panel)}
-nav .btn{min-height:40px;padding:0 16px}
+.links a{color:var(--dim);text-decoration:none;padding:10px 12px;font-size:20px;white-space:nowrap}
+.links a:hover{color:#fff;background:var(--panel)}
+.links a::before{content:"> ";color:transparent}
+.links a:hover::before{color:var(--cy)}
+nav .btn{min-height:40px;padding:0 14px;font-size:11px}
 @media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 72% 45%,#2a0f5c 0%,#110a35 45%,var(--bg) 80%)}
+.hero{position:relative;overflow:hidden;background:var(--bg)}
 #stars{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;min-height:min(720px,88vh);padding-top:48px;padding-bottom:48px}
-.hero h1{font-size:clamp(56px,10vw,112px);letter-spacing:.5px}
-.hero .tag{font-size:clamp(18px,2.2vw,22px);color:var(--dim);margin:16px 0 28px;max-width:30em}
-.ip{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.ipbox{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 10px 0 20px;border-radius:14px;background:rgba(20,15,58,.9);border:1px solid var(--pur);font:700 clamp(17px,2.4vw,21px) "Chakra Petch",sans-serif;color:var(--ink);cursor:pointer}
-.ipbox span.c{font:700 14px Manrope,sans-serif;padding:8px 12px;border-radius:9px;background:linear-gradient(100deg,var(--pur),var(--cy));color:#0a0620}
-.status{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:var(--dim);font-weight:600}
-.status b{color:var(--ink)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#6b6890;margin-right:8px;vertical-align:1px}
-.dot.on{background:var(--ok);box-shadow:0 0 12px var(--ok)}
-.nova{width:100%;max-width:560px;justify-self:center;aspect-ratio:1}
-.nova .spin{transform-origin:300px 300px;animation:spin 90s linear infinite}
-.nova .pulse{transform-origin:300px 300px;animation:pulse 5s ease-in-out infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{transform:scale(1.06);opacity:.85}}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0;text-align:left}.nova{max-width:340px;order:-1;margin-bottom:-24px}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;min-height:min(720px,88vh);padding-top:48px;padding-bottom:56px}
+.hero h1{font-size:clamp(34px,6.4vw,72px);text-shadow:4px 4px 0 #3b1580,8px 8px 0 #1b1458}
+.hero .tag{font-size:clamp(20px,2.4vw,24px);color:var(--dim);margin:24px 0 30px;max-width:28em}
+.ipbox{display:flex;align-items:center;gap:16px;min-height:60px;padding:0 8px 0 20px;border:0;background:#120d3a;color:#fff;font:400 clamp(12px,1.8vw,16px) "Press Start 2P",monospace;cursor:pointer;box-shadow:inset 0 0 0 4px var(--pur),inset 8px 8px 0 rgba(255,255,255,.06)}
+.ipbox span.c{font:400 11px "Press Start 2P",monospace;padding:12px;background:var(--cy);color:#06162e;box-shadow:inset 3px 3px 0 rgba(255,255,255,.35),inset -3px -3px 0 rgba(0,0,0,.3)}
+.status{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:26px;color:var(--dim);font-size:20px}
+.status b{color:#fff;font-weight:600}
+.dot{display:inline-block;width:12px;height:12px;background:#6b6890;margin-right:10px;vertical-align:0}
+.dot.on{background:var(--ok);box-shadow:0 0 0 3px #14532d}
+#nova{width:100%;max-width:520px;justify-self:center;aspect-ratio:1}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}#nova{max-width:300px;order:-1;margin-bottom:-12px}}
+
+/* ground strip under hero, made of blocks */
+.blocks{height:32px;background:
+  linear-gradient(90deg,transparent 0 50%,rgba(0,0,0,.25) 50%) 0 0/32px 16px,
+  linear-gradient(0deg,#1b1458 0 50%,#2a1d7a 50%);border-bottom:4px solid #0b0826}
 
 /* sections */
-section{padding:96px 0;border-top:1px solid var(--line)}
-.lead{color:var(--dim);font-size:18px;max-width:40em;margin-top:14px}
+section{padding:88px 0}
+.lead{color:var(--dim);font-size:21px;max-width:38em;margin-top:18px}
 .servers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:44px}
-.srv{position:relative;overflow:hidden;border-radius:20px;background:var(--deep);border:1px solid var(--line);padding:32px}
-.srv .art{height:150px;margin:-32px -32px 28px;border-bottom:1px solid var(--line)}
-.srv ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.srv{background:var(--deep);padding:28px;box-shadow:inset 0 0 0 4px var(--line)}
+.srv .art{display:block;width:calc(100% + 56px);height:160px;margin:-28px -28px 26px}
+.srv ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .srv li{padding-left:28px;position:relative;color:var(--dim)}
-.srv li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;background:var(--cy);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.srv li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;background:var(--cy);box-shadow:inset -4px -4px 0 #0284c7}
 .srv .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.chip{font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.chip{font-size:18px;padding:4px 12px;background:var(--panel);color:#fff;box-shadow:inset 0 0 0 2px var(--line)}
 
 /* ranks */
 #ranks{background:var(--deep)}
-.ladder{display:grid;gap:10px;margin-top:44px}
-.rank{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:16px}
-.rank b{font:700 18px "Chakra Petch",sans-serif}
-.bar{height:44px;border-radius:10px;display:flex;align-items:center;padding:0 16px;color:#0a0620;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
-.rank.top .bar{box-shadow:0 0 28px rgba(56,189,248,.5)}
-.bar.sh,b.sh{background:linear-gradient(90deg,var(--a),var(--b),var(--a),var(--b),var(--a));background-size:200% 100%;animation:shimmer 4s linear infinite}
-b.sh{-webkit-background-clip:text;background-clip:text;color:transparent}
+.ladder{display:grid;gap:12px;margin-top:44px}
+.rank{display:grid;grid-template-columns:11em minmax(0,1fr);align-items:center;gap:16px}
+.rank b{font:400 13px "Press Start 2P",monospace}
+.bar{height:40px;display:flex;align-items:center;padding:0 14px;font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;position:relative;box-shadow:inset 4px 4px 0 rgba(255,255,255,.28),inset -4px -4px 0 rgba(0,0,0,.35)}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 36px,rgba(0,0,0,.28) 36px 40px);pointer-events:none}
+.bar.sh{background:linear-gradient(90deg,var(--a),var(--b),var(--a),var(--b),var(--a));background-size:200% 100%;animation:shimmer 4s steps(16) infinite}
+b.sh{background:linear-gradient(90deg,var(--a),var(--b),var(--a),var(--b),var(--a));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s steps(16) infinite}
 @keyframes shimmer{to{background-position:-200% 0}}
-.storeRow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:40px}
-.note{font-size:14px;color:var(--dim)}
+.rank.top .bar{outline:4px solid #38bdf8;outline-offset:4px}
+.storeRow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:44px}
+.note{font-size:18px;color:var(--dim)}
+@media(max-width:600px){.rank{grid-template-columns:1fr;gap:6px}.bar{width:100%!important}}
 
 /* rules */
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2px 40px;margin:40px 0 0;padding:0;list-style:none;counter-reset:r}
-.rules li{counter-increment:r;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:18px 0;border-bottom:1px solid var(--line)}
-.rules li::before{content:counter(r);font:700 22px "Chakra Petch",sans-serif;color:var(--pur)}
-.rules strong{display:block;font-size:17px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 24px;margin:40px 0 0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:18px;background:var(--deep);box-shadow:inset 0 0 0 4px var(--line)}
+.rules li::before{content:counter(r);display:grid;place-items:center;width:40px;height:40px;font:400 14px "Press Start 2P",monospace;background:var(--pur);color:#fff;box-shadow:inset 4px 4px 0 rgba(255,255,255,.25),inset -4px -4px 0 rgba(0,0,0,.35)}
+.rules strong{display:block;font-size:21px;font-weight:700}
 .rules span{color:var(--dim)}
 
 /* discord */
-.discord{background:linear-gradient(110deg,#3b1580 0%,#1b1458 50%,#0b4a6e 100%);border:0}
+.discord{background:#3b1580;border-top:4px solid #5b21b6;border-bottom:4px solid #1e0b47}
 .discord .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
-.discord p{color:#d9d4ff;font-size:18px;margin-top:12px;max-width:34em}
+.discord p{color:#e2dcff;font-size:21px;margin-top:16px;max-width:34em}
 
-footer{padding:40px 0 56px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+footer{padding:40px 0 56px;color:var(--dim);font-size:17px;border-top:4px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
-footer img{image-rendering:pixelated;max-width:100%;height:auto}
+footer img{max-width:100%;height:auto}
 
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;transition:.25s;background:var(--ink);color:var(--bg);font-weight:800;padding:12px 20px;border-radius:12px;pointer-events:none;z-index:9}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,0);opacity:0;background:#fff;color:#07051a;font:400 12px "Press Start 2P",monospace;padding:14px 18px;pointer-events:none;z-index:9;box-shadow:inset -4px -4px 0 #b3acdf}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -117,7 +128,7 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
       <a href="#rules">Rules</a>
       <a href="#discord">Discord</a>
     </div>
-    <a class="btn main" id="navStore" href="https://store.minovamc.net">Store</a>
+    <a class="btn main pbox" id="navStore" href="https://store.minovamc.net">Store</a>
   </div>
 </nav>
 
@@ -125,57 +136,36 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <h1>Minova</h1>
+      <h1>MINOVA</h1>
       <p class="tag">A Minecraft Java network born from a supernova. Hang out in the Lobby, then build something that lasts in Survival.</p>
-      <div class="ip">
-        <button class="ipbox" id="copyIp" type="button" aria-label="Copy server address">
-          <span id="ipText">play.minovamc.net</span><span class="c">Copy</span>
-        </button>
-      </div>
+      <button class="ipbox pbox" id="copyIp" type="button" aria-label="Copy server address">
+        <span id="ipText">play.minovamc.net</span><span class="c">COPY</span>
+      </button>
       <div class="status" aria-live="polite">
         <span><i class="dot" id="dot"></i><b id="st">Checking server…</b></span>
         <span>Players <b id="pl">–</b></span>
         <span>Version <b>Java 26.3</b></span>
       </div>
     </div>
-
-    <svg class="nova" viewBox="0 0 600 600" role="img" aria-label="A glowing supernova">
-      <defs>
-        <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#fdf4ff"/><stop offset=".4" stop-color="#f0abfc"/><stop offset=".65" stop-color="#a855f7" stop-opacity=".55"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
-        <radialGradient id="halo"><stop offset=".3" stop-color="#38bdf8" stop-opacity=".0"/><stop offset=".55" stop-color="#38bdf8" stop-opacity=".22"/><stop offset=".75" stop-color="#a855f7" stop-opacity=".18"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
-        <linearGradient id="ring" x1="0" x2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
-      </defs>
-      <circle cx="300" cy="300" r="290" fill="url(#halo)"/>
-      <g class="spin">
-        <ellipse cx="300" cy="300" rx="250" ry="82" fill="none" stroke="url(#ring)" stroke-width="3" opacity=".7" transform="rotate(-24 300 300)"/>
-        <ellipse cx="300" cy="300" rx="200" ry="200" fill="none" stroke="url(#ring)" stroke-width="1.5" stroke-dasharray="4 14" opacity=".6"/>
-        <ellipse cx="300" cy="300" rx="270" ry="120" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity=".35" transform="rotate(32 300 300)"/>
-        <rect x="537" y="222" width="18" height="18" fill="#38bdf8"/>
-        <rect x="64" y="368" width="14" height="14" fill="#f0abfc"/>
-        <rect x="300" y="92" width="10" height="10" fill="#a855f7"/>
-      </g>
-      <g class="pulse">
-        <path d="M300 40 L318 282 L560 300 L318 318 L300 560 L282 318 L40 300 L282 282Z" fill="#f5e8ff" opacity=".9"/>
-        <path d="M300 150 L310 290 L450 300 L310 310 L300 450 L290 310 L150 300 L290 290Z" fill="#fff" transform="rotate(45 300 300)" opacity=".8"/>
-        <circle cx="300" cy="300" r="150" fill="url(#core)"/>
-        <circle cx="300" cy="300" r="34" fill="#fff"/>
-      </g>
-    </svg>
+    <canvas id="nova" width="64" height="64" role="img" aria-label="A pixel-art supernova"></canvas>
   </div>
 </header>
+<div class="blocks" aria-hidden="true"></div>
 
 <section id="servers">
   <div class="wrap">
     <h2>Two worlds, one address</h2>
     <p class="lead">Every player lands in the Lobby first. From there, step through to Survival whenever you're ready.</p>
     <div class="servers">
-      <article class="srv">
-        <svg class="art" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="400" height="150" fill="#1a1050"/>
-          <circle cx="320" cy="40" r="22" fill="#f0abfc" opacity=".9"/>
-          <path d="M0 110 L40 80 L80 96 L130 60 L180 92 L230 70 L280 98 L330 74 L400 100 V150 H0Z" fill="#2e1d78"/>
-          <path d="M0 130 h40 v-10 h40 v-14 h40 v8 h40 v-18 h40 v12 h40 v-8 h40 v16 h40 v-10 h40 v14 h40 V150 H0Z" fill="#38bdf8" opacity=".55"/>
-          <rect x="90" y="84" width="22" height="22" fill="#a855f7"/><rect x="96" y="70" width="10" height="14" fill="#7c3aed"/>
+      <article class="srv pbox">
+        <svg class="art" viewBox="0 0 100 40" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="100" height="40" fill="#1a1050"/>
+          <rect x="78" y="6" width="8" height="8" fill="#f0abfc"/><rect x="80" y="4" width="4" height="12" fill="#f0abfc"/><rect x="76" y="8" width="12" height="4" fill="#f0abfc"/>
+          <rect x="10" y="6" width="1" height="1" fill="#fff"/><rect x="40" y="10" width="1" height="1" fill="#fff"/><rect x="60" y="4" width="1" height="1" fill="#38bdf8"/>
+          <path d="M0 28h8v-4h8v-4h8v6h8v-8h8v6h8v-2h8v6h8v-4h8v2h8v-6h8v4h4V40H0Z" fill="#2e1d78"/>
+          <path d="M0 34h12v-2h12v-2h12v2h12v-4h12v2h12v2h12v-2h16V40H0Z" fill="#16a34a"/>
+          <rect y="36" width="100" height="4" fill="#5b3a1e"/>
+          <rect x="22" y="20" width="6" height="10" fill="#7c3aed"/><rect x="20" y="16" width="10" height="6" fill="#a855f7"/>
         </svg>
         <h3>Survival</h3>
         <ul>
@@ -183,16 +173,17 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
           <li>Build a base, team up with friends, explore far out</li>
           <li>Staff who are around to help when something goes wrong</li>
         </ul>
-        <div class="meta"><span class="chip">Java 26.3</span><span class="chip">Type /server survival</span></div>
+        <div class="meta"><span class="chip">Java 26.3</span><span class="chip">/server survival</span></div>
       </article>
-      <article class="srv">
-        <svg class="art" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="400" height="150" fill="#0b2a52"/>
-          <ellipse cx="200" cy="128" rx="150" ry="22" fill="#163a72"/>
-          <rect x="140" y="62" width="120" height="66" fill="#1f4d8f"/>
-          <path d="M130 66 L200 22 L270 66Z" fill="#a855f7"/>
-          <rect x="186" y="92" width="28" height="36" fill="#38bdf8"/>
-          <circle cx="60" cy="40" r="3" fill="#fff"/><circle cx="340" cy="30" r="2" fill="#fff"/><circle cx="300" cy="70" r="2" fill="#f0abfc"/>
+      <article class="srv pbox">
+        <svg class="art" viewBox="0 0 100 40" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="100" height="40" fill="#0b2a52"/>
+          <rect x="12" y="8" width="1" height="1" fill="#fff"/><rect x="86" y="6" width="1" height="1" fill="#fff"/><rect x="74" y="16" width="1" height="1" fill="#f0abfc"/>
+          <rect x="14" y="34" width="72" height="6" fill="#163a72"/>
+          <rect x="34" y="18" width="32" height="16" fill="#1f4d8f"/>
+          <path d="M32 18h4v-2h4v-2h4v-2h4v-2h4v2h4v2h4v2h4v2h4v2H32Z" fill="#a855f7"/>
+          <rect x="46" y="24" width="8" height="10" fill="#38bdf8"/>
+          <rect x="38" y="22" width="4" height="4" fill="#38bdf8"/><rect x="58" y="22" width="4" height="4" fill="#38bdf8"/>
         </svg>
         <h3>Lobby</h3>
         <ul>
@@ -200,7 +191,7 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
           <li>Portals and menus that take you to each server</li>
           <li>A good place to meet people before you set off</li>
         </ul>
-        <div class="meta"><span class="chip">Hub</span><span class="chip">Type /server lobby</span></div>
+        <div class="meta"><span class="chip">Hub</span><span class="chip">/server lobby</span></div>
       </article>
     </div>
   </div>
@@ -212,8 +203,8 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
     <p class="lead">Ranks add cosmetics and convenience. They never sell an advantage over other players.</p>
     <div class="ladder" id="ladder"></div>
     <div class="storeRow">
-      <a class="btn main" id="storeBtn" href="https://store.minovamc.net">Visit the store</a>
-      <span class="note">Store opening soon. Rank names and perks may still change.</span>
+      <a class="btn main pbox" id="storeBtn" href="https://store.minovamc.net">Visit the store</a>
+      <span class="note">Store opening soon. Rank perks may still change.</span>
     </div>
   </div>
 </section>
@@ -223,12 +214,12 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
     <h2>Rules</h2>
     <p class="lead">Short and simple. Staff have the final say, and breaking these can get you muted, kicked or banned.</p>
     <ol class="rules">
-      <li><div><strong>Be respectful</strong><span>No harassment, hate speech or bullying, in game or on Discord.</span></div></li>
-      <li><div><strong>No cheating</strong><span>No hacked clients, x-ray or unfair mods. Performance and visual mods are fine.</span></div></li>
-      <li><div><strong>No griefing or stealing</strong><span>Leave other players' builds and items alone.</span></div></li>
-      <li><div><strong>No exploits</strong><span>Found a bug or dupe? Report it to staff instead of using it.</span></div></li>
-      <li><div><strong>Keep chat clean</strong><span>No spam, advertising or inappropriate content.</span></div></li>
-      <li><div><strong>Stay safe</strong><span>Never share passwords or personal info, and never ask others for theirs.</span></div></li>
+      <li class="pbox"><div><strong>Be respectful</strong><span>No harassment, hate speech or bullying, in game or on Discord.</span></div></li>
+      <li class="pbox"><div><strong>No cheating</strong><span>No hacked clients, x-ray or unfair mods. Performance and visual mods are fine.</span></div></li>
+      <li class="pbox"><div><strong>No griefing or stealing</strong><span>Leave other players' builds and items alone.</span></div></li>
+      <li class="pbox"><div><strong>No exploits</strong><span>Found a bug or dupe? Report it to staff instead of using it.</span></div></li>
+      <li class="pbox"><div><strong>Keep chat clean</strong><span>No spam, advertising or inappropriate content.</span></div></li>
+      <li class="pbox"><div><strong>Stay safe</strong><span>Never share passwords or personal info, and never ask others for theirs.</span></div></li>
     </ol>
   </div>
 </section>
@@ -239,7 +230,7 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
       <h2>Join the Discord</h2>
       <p>Announcements, events, support tickets and a place to show off what you've built.</p>
     </div>
-    <a class="btn" id="discordBtn" href="#discord">Discord coming soon</a>
+    <a class="btn pbox" id="discordBtn" href="#discord">Coming soon</a>
   </div>
 </section>
 
@@ -279,7 +270,7 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
   $("ipText").textContent = IP;
   $("yr").textContent = new Date().getFullYear();
   $("storeBtn").href = $("navStore").href = STORE_URL;
-  if (DISCORD_URL) { const d = $("discordBtn"); d.href = DISCORD_URL; d.textContent = "Join our Discord"; d.classList.add("main"); }
+  if (DISCORD_URL) { const d = $("discordBtn"); d.href = DISCORD_URL; d.textContent = "Join Discord"; d.classList.add("cy"); }
 
   $("ladder").innerHTML = RANKS.map(([n, perk, c, t], i) => {
     const sh = Array.isArray(c);
@@ -290,11 +281,11 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
   }).join("");
 
   $("copyIp").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(IP); say("Copied " + IP); }
+    try { await navigator.clipboard.writeText(IP); say("Copied!"); }
     catch (e) {
       const r = document.createRange(); r.selectNodeContents($("ipText"));
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      say("Press Cmd/Ctrl+C to copy");
+      say("Press Cmd/Ctrl+C");
     }
   });
 
@@ -318,31 +309,66 @@ footer img{image-rendering:pixelated;max-width:100%;height:auto}
   status();
   setInterval(status, 60000);
 
-  // starfield
-  const cv = $("stars"), cx = cv.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // pixel supernova, drawn on a 64x64 grid and scaled up
+  const nv = $("nova"), nx = nv.getContext("2d");
+  const PAL = ["#2e1065", "#6d28d9", "#a855f7", "#38bdf8", "#bae6fd", "#ffffff"];
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => v / 16 - .5);
+  function nova(t) {
+    const N = 64, c = 31.5, pulse = 1 + .08 * Math.sin(t / 700), rot = t / 9000;
+    nx.clearRect(0, 0, N, N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const dx = x - c, dy = y - c, d = Math.hypot(dx, dy) / pulse, a = Math.atan2(dy, dx);
+      const spikes = Math.pow(Math.abs(Math.cos(2 * a)), 16) * 26 + Math.pow(Math.abs(Math.cos(2 * (a + Math.PI / 4))), 24) * 12;
+      const ring = Math.max(0, 1 - Math.abs(d - 24 - 1.5 * Math.sin(a * 3 + rot * 6)) / 2.2) * 1.4;
+      let v = Math.max(0, 1 - d / (13 + spikes)) * 6 + ring;
+      v += BAYER[(y & 3) * 4 + (x & 3)] * 1.1;
+      const k = Math.floor(v);
+      if (k <= 0) continue;
+      nx.fillStyle = PAL[Math.min(k, PAL.length) - 1];
+      nx.fillRect(x, y, 1, 1);
+    }
+    // orbiting block
+    const oa = rot * 2 * Math.PI * 3, ox = Math.round(c + Math.cos(oa) * 27), oy = Math.round(c + Math.sin(oa) * 9);
+    nx.fillStyle = "#f0abfc"; nx.fillRect(ox - 1, oy - 1, 3, 3);
+  }
+
+  // pixel starfield
+  const cv = $("stars"), cx = cv.getContext("2d");
+  const S = 4; // size of one pixel on screen
   let W = 0, H = 0, stars = [];
   function size() {
-    const r = devicePixelRatio || 1;
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
-    stars = Array.from({ length: Math.round(W * H / 2600) }, () => ({
-      x: Math.random() * W, y: Math.random() * H, s: Math.random() * 1.6 + .3,
-      p: Math.random() * 6.28, c: Math.random() < .15 ? (Math.random() < .5 ? "#a855f7" : "#38bdf8") : "#fff"
+    W = Math.ceil(cv.clientWidth / S); H = Math.ceil(cv.clientHeight / S);
+    cv.width = W; cv.height = H;
+    stars = Array.from({ length: Math.round(W * H / 90) }, () => ({
+      x: Math.random() * W | 0, y: Math.random() * H | 0, p: Math.random() * 8 | 0, big: Math.random() < .08,
+      c: Math.random() < .2 ? (Math.random() < .5 ? "#a855f7" : "#38bdf8") : "#ffffff"
     }));
   }
-  function draw(t) {
+  function sky(f) {
     cx.clearRect(0, 0, W, H);
     for (const s of stars) {
-      cx.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p + t / 1400));
+      const on = (s.p + f) % 8;
+      cx.globalAlpha = on < 2 ? .35 : 1;
       cx.fillStyle = s.c;
-      cx.fillRect(s.x, s.y, s.s, s.s);
+      cx.fillRect(s.x, s.y, 1, 1);
+      if (s.big && on >= 2) { cx.globalAlpha = .5; cx.fillRect(s.x - 1, s.y, 3, 1); cx.fillRect(s.x, s.y - 1, 1, 3); }
     }
-    if (!still) requestAnimationFrame(draw);
+    cx.globalAlpha = 1;
   }
-  const ro = new ResizeObserver(() => { size(); if (still) draw(0); });
+
+  const ro = new ResizeObserver(() => { size(); sky(0); });
   ro.observe(cv);
-  if (!still) requestAnimationFrame(draw);
+  nova(0);
+  if (!still) {
+    let last = 0, f = 0;
+    const loop = t => {
+      if (t - last > 120) { last = t; f++; nova(t); if (f % 3 === 0) sky(f / 3 | 0); }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
 }
 </script>
 </body>
