@@ -10,24 +10,23 @@
 <meta property="og:description" content="Survival under a supernova sky. Join at play.minovamc.net">
 <meta property="og:image" content="assets/icon-512.png">
 <link rel="icon" href="assets/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#ffffff;--dim:#d6d0f0;--pur:#a855f7;--cy:#38bdf8}
+@font-face{font-family:Monocraft;src:url(assets/fonts/monocraft-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Monocraft;src:url(assets/fonts/monocraft-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--ink:#ffffff;--dim:#e8e4f8;--pur:#a855f7;--cy:#38bdf8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:#1a1a1a;color:var(--ink);font:400 19px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:none}
-h1,h2,h3{font-family:"Press Start 2P",monospace;font-weight:400;line-height:1.35;margin:0}
-h2{font-size:clamp(20px,3.4vw,32px);text-shadow:4px 4px 0 rgba(0,0,0,.6)}
-h3{font-size:18px;text-shadow:2px 2px 0 rgba(0,0,0,.6)}
+body{margin:0;background:#1a1a1a;color:var(--ink);font:400 17px/1.6 Monocraft,monospace;overflow-x:clip}
+h1,h2,h3{font-family:Monocraft,monospace;font-weight:700;line-height:1.35;margin:0}
+h2{font-size:clamp(26px,4vw,40px);text-shadow:4px 4px 0 rgba(0,0,0,.6)}
+h3{font-size:22px;text-shadow:2px 2px 0 rgba(0,0,0,.6)}
 p{margin:0}
 a{color:var(--cy)}
 img,canvas{image-rendering:pixelated}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 
 /* stone game button */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:3px solid #000;background-color:#6f6f6f;background-image:var(--t-stone);background-size:64px;color:#fff;font:400 13px/1 "Press Start 2P",monospace;text-decoration:none;text-shadow:2px 2px 0 #3a3a3a;cursor:pointer;box-shadow:inset 3px 3px 0 rgba(255,255,255,.35),inset -3px -4px 0 rgba(0,0,0,.45)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:3px solid #000;background-color:#6f6f6f;background-image:var(--t-stone);background-size:64px;color:#fff;font:700 15px/1 Monocraft,monospace;text-decoration:none;text-shadow:2px 2px 0 #3a3a3a;cursor:pointer;box-shadow:inset 3px 3px 0 rgba(255,255,255,.35),inset -3px -4px 0 rgba(0,0,0,.45)}
 .btn:hover{border-color:#fff;color:#ffffa0}
 .btn:active{box-shadow:inset -3px -3px 0 rgba(255,255,255,.3),inset 3px 4px 0 rgba(0,0,0,.45)}
 .btn.main{background-color:#9b5cf0;background-blend-mode:multiply}
@@ -40,21 +39,21 @@ img,canvas{image-rendering:pixelated}
 /* nav as a hotbar */
 nav{position:sticky;top:0;z-index:5;background:rgba(10,8,20,.94);border-bottom:4px solid #000}
 nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
-.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:400 16px "Press Start 2P",monospace;text-shadow:2px 2px 0 #3b1580}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:700 20px Monocraft,monospace;text-shadow:2px 2px 0 #3b1580}
 .logo img{width:36px;height:36px}
 .hotbar{display:flex;margin-left:auto;background:#000;padding:3px;gap:3px}
-.hotbar a{display:flex;align-items:center;gap:8px;padding:0 12px;height:42px;background:#2b2b2b;color:#ddd;text-decoration:none;font-size:19px;box-shadow:inset 2px 2px 0 #3d3d3d,inset -2px -2px 0 #1a1a1a;white-space:nowrap}
-.hotbar a i{font:400 9px "Press Start 2P",monospace;color:#888;font-style:normal}
+.hotbar a{display:flex;align-items:center;gap:8px;padding:0 12px;height:42px;background:#2b2b2b;color:#ddd;text-decoration:none;font-size:16px;box-shadow:inset 2px 2px 0 #3d3d3d,inset -2px -2px 0 #1a1a1a;white-space:nowrap}
+.hotbar a i{font:400 12px Monocraft,monospace;color:#888;font-style:normal}
 .hotbar a:hover{outline:3px solid #fff;outline-offset:-3px;color:#fff}
-nav .btn{min-height:42px;padding:0 14px;font-size:11px}
+nav .btn{min-height:42px;padding:0 14px;font-size:14px}
 @media(max-width:860px){.hotbar{display:none}nav .btn{margin-left:auto}}
 
 /* hero: space over block terrain */
 .hero{position:relative;overflow:hidden;background:linear-gradient(#07051a 0%,#140a3a 70%,#2a1260 100%)}
 #stars{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;padding-top:56px;padding-bottom:24px}
-.hero h1{font-size:clamp(34px,6.4vw,72px);text-shadow:5px 5px 0 #3b1580,10px 10px 0 #1b1458}
-.hero .tag{font-size:clamp(20px,2.4vw,24px);color:var(--dim);margin:22px 0 26px;max-width:28em;text-shadow:2px 2px 0 #000}
+.hero h1{font-size:clamp(44px,8vw,88px);text-shadow:5px 5px 0 #3b1580,10px 10px 0 #1b1458}
+.hero .tag{font-size:clamp(18px,2vw,21px);color:var(--dim);margin:22px 0 26px;max-width:28em;text-shadow:2px 2px 0 #000}
 #nova{width:100%;max-width:300px;justify-self:center;aspect-ratio:1}
 #land{display:block;position:relative;width:100%;height:clamp(150px,19vw,240px)}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}#nova{max-width:180px;order:-1;margin-bottom:-12px}}
@@ -63,53 +62,53 @@ nav .btn{min-height:42px;padding:0 14px;font-size:11px}
 .entry{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:2px 14px;align-items:center;max-width:560px;width:100%;padding:10px;background:rgba(0,0,0,.65);border:3px solid #8a8a8a;cursor:pointer;color:#fff;font:inherit;text-align:left}
 .entry:hover{border-color:#fff}
 .entry img{grid-row:span 3;width:72px;height:72px;align-self:start}
-.entry .nm{font:400 14px "Press Start 2P",monospace}
-.entry .motd{grid-column:2/4;color:#c084fc;font-size:18px;line-height:1.3}
+.entry .nm{font:700 17px Monocraft,monospace}
+.entry .motd{grid-column:2/4;color:#c084fc;font-size:16px;line-height:1.3}
 .entry .motd b{color:#38bdf8;font-weight:600}
-.entry .ip{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:18px}
-.entry .ip em{font:400 9px "Press Start 2P",monospace;color:#ffff55;font-style:normal}
+.entry .ip{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:16px}
+.entry .ip em{font:700 12px Monocraft,monospace;color:#ffff55;font-style:normal}
 .ping{display:flex;align-items:flex-end;gap:2px;height:16px;justify-self:end}
 .ping i{width:4px;background:#444}
 .ping i:nth-child(1){height:4px}.ping i:nth-child(2){height:7px}.ping i:nth-child(3){height:10px}.ping i:nth-child(4){height:13px}.ping i:nth-child(5){height:16px}
 .ping.on i{background:#22c55e}
-.count{margin-top:12px;font-size:19px;color:#aaa;text-shadow:2px 2px 0 #000}
+.count{margin-top:12px;font-size:16px;color:#aaa;text-shadow:2px 2px 0 #000}
 .count b{color:#fff;font-weight:600}
 
 /* dig-down layers */
 .layer{position:relative;padding:84px 0;background-size:64px 64px;border-top:4px solid #000}
 .layer::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--dark,.45));pointer-events:none}
 .layer>.wrap{position:relative}
-.depth{position:absolute;right:20px;top:18px;font:400 10px "Press Start 2P",monospace;color:rgba(255,255,255,.7);text-shadow:2px 2px 0 #000;z-index:1}
+.depth{position:absolute;right:20px;top:18px;font:400 13px Monocraft,monospace;color:rgba(255,255,255,.7);text-shadow:2px 2px 0 #000;z-index:1}
 #servers{background-image:var(--t-dirt);--dark:.5;border-top:0}
 #ranks{background-image:var(--t-stone);--dark:.55}
 #rules{background-image:var(--t-deep);--dark:.3}
 #discord{background-image:var(--t-amethyst);--dark:.35}
 footer{background-image:var(--t-bedrock);--dark:.55;padding:44px 0 56px;color:#bbb;font-size:17px}
-.lead{color:var(--dim);font-size:21px;max-width:38em;margin-top:18px;text-shadow:2px 2px 0 #000}
+.lead{color:var(--dim);font-size:18px;max-width:38em;margin-top:18px;text-shadow:2px 2px 0 #000}
 
 .servers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:40px}
 .srv{padding:0}
 .srv .art{display:block;width:100%;height:160px}
 .srv .body{padding:22px 26px 26px}
 .srv ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.srv li{padding-left:26px;position:relative;color:var(--dim)}
+.srv li{font-size:16px;padding-left:26px;position:relative;color:var(--dim)}
 .srv li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;background:var(--cy);box-shadow:inset -4px -4px 0 #0284c7}
 .srv .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .mode{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.badge{font:400 9px "Press Start 2P",monospace;padding:6px 8px;background:#3f3f46;color:#ddd}
+.badge{font:700 12px Monocraft,monospace;padding:6px 8px;background:#3f3f46;color:#ddd}
 .badge.live{background:#16a34a;color:#fff}
 .soon .art{filter:saturate(.6) brightness(.8)}
-.chip{font-size:18px;padding:2px 10px;background:#000;color:#ffff55;border:2px solid #555}
+.chip{font-size:15px;padding:2px 10px;background:#000;color:#ffff55;border:2px solid #555}
 
 /* ranks */
 .ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:16px;margin-top:40px}
 .tier{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;align-items:center}
 .tier .gem{grid-row:span 2;width:64px;height:64px;padding:8px;background:#8b8b8b;box-shadow:inset 3px 3px 0 #373737,inset -3px -3px 0 #fff;color:var(--rc)}
 .tier .gem svg{display:block;width:100%;height:100%}
-.tier small{font:400 10px "Press Start 2P",monospace;color:#aaa}
-.tier .nm{font:400 17px/1.3 "Press Start 2P",monospace;color:var(--rc);text-shadow:2px 2px 0 rgba(0,0,0,.5)}
-.tier p{grid-column:1/-1;color:var(--dim)}
-.tier .say{grid-column:1/-1;margin-top:10px;font-size:18px;background:rgba(0,0,0,.45);padding:2px 8px;color:#fff}
+.tier small{font:400 13px Monocraft,monospace;color:#aaa}
+.tier .nm{font:700 20px/1.3 Monocraft,monospace;color:var(--rc);text-shadow:2px 2px 0 rgba(0,0,0,.5)}
+.tier p{grid-column:1/-1;color:var(--dim);font-size:16px}
+.tier .say{grid-column:1/-1;margin-top:10px;font-size:16px;background:rgba(0,0,0,.45);padding:2px 8px;color:#fff}
 .pips{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin-top:12px;padding:3px;background:#000}
 .pips i{height:10px;background:#2a2a2a}
 .pips i.on{background:var(--rc);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
@@ -124,28 +123,28 @@ footer{background-image:var(--t-bedrock);--dark:.55;padding:44px 0 56px;color:#b
 @keyframes flip{50%{background-color:var(--b)}}
 @keyframes flipc{0%{color:var(--a)}50%{color:var(--b)}}
 .storeRow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:40px}
-.note{font-size:18px;color:var(--dim);text-shadow:2px 2px 0 #000}
+.note{font-size:16px;color:var(--dim);text-shadow:2px 2px 0 #000}
 
 /* rules as chat */
 .chat{margin-top:36px;max-width:880px;background:rgba(0,0,0,.62);padding:14px 18px;display:grid;gap:6px}
-.chat p{font-size:20px;line-height:1.4;text-shadow:2px 2px 0 #222}
-.chat .who{color:#ff5555}
+.chat p{font-size:17px;line-height:1.4;text-shadow:2px 2px 0 #222}
+.chat .who{color:#ff6b6b}
 .chat b{color:#ffff55;font-weight:600}
 .chat .sys{color:#aaa}
-.chatin{margin-top:6px;max-width:880px;background:rgba(0,0,0,.62);padding:8px 18px;color:#aaa;font-size:20px}
+.chatin{margin-top:6px;max-width:880px;background:rgba(0,0,0,.62);padding:8px 18px;color:#aaa;font-size:17px}
 .chatin span{animation:blink 1s steps(1) infinite;color:#fff}
 @keyframes blink{50%{opacity:0}}
 
 /* discord */
 #discord .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
-#discord p{color:#f3e8ff;font-size:21px;margin-top:16px;max-width:34em;text-shadow:2px 2px 0 #000}
+#discord p{color:#f3e8ff;font-size:18px;margin-top:16px;max-width:34em;text-shadow:2px 2px 0 #000}
 
 footer{position:relative;border-top:4px solid #000;background-size:64px 64px}
 footer::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
 footer .wrap{position:relative;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer img{max-width:100%;height:auto}
 
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);opacity:0;z-index:9;pointer-events:none;font:400 12px "Press Start 2P",monospace;color:#ffff55;text-shadow:2px 2px 0 #3f3f00;background:rgba(16,0,24,.95);padding:16px 20px;border:3px solid #7c3aed}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);opacity:0;z-index:9;pointer-events:none;font:700 15px Monocraft,monospace;color:#ffff55;text-shadow:2px 2px 0 #3f3f00;background:rgba(16,0,24,.95);padding:16px 20px;border:3px solid #7c3aed}
 .toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
 </style>
