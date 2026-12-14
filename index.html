@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minova</title>
-<meta name="claude:search" content="Website for Minova, a space-themed Minecraft Java server network with a Lobby and a Survival world. Visitors copy the server address, see how many players are online, read about the servers, ranks and rules, and find the Discord and store. Retro pixel-art look with a blocky purple-to-cyan supernova on a starfield, chunky beveled buttons and rank cards with pixel gems.">
+<meta name="claude:search" content="Website for Minova, a space-themed Minecraft Java server network with a Lobby and a Survival world. Visitors copy the server address, see the server like a multiplayer list entry with players online, then scroll down through block layers (grass, dirt, stone, deepslate, amethyst, bedrock) to read about the servers, ranks, rules and Discord. Blocky pixel-art game look with a pixel supernova over block terrain, stone buttons, tooltip-style cards and chat-style rules.">
 <meta name="description" content="Minova is a space-themed Minecraft Java network. Join at play.minovamc.net.">
 <meta property="og:title" content="Minova Minecraft server">
 <meta property="og:description" content="Survival under a supernova sky. Join at play.minovamc.net">
@@ -14,117 +14,134 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07051a;--deep:#0e0a2e;--panel:#17114a;--line:#2f2575;--ink:#eeeaff;--dim:#b3acdf;--pur:#a855f7;--cy:#38bdf8;--hot:#f0abfc;--ok:#4ade80;--px:4px}
+:root{color-scheme:dark;--ink:#ffffff;--dim:#d6d0f0;--pur:#a855f7;--cy:#38bdf8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:none}
-h1,h2,h3{font-family:"Press Start 2P",monospace;font-weight:400;line-height:1.3;margin:0}
-h2{font-size:clamp(20px,3.4vw,32px)}
-h3{font-size:18px}
+body{margin:0;background:#1a1a1a;color:var(--ink);font:400 19px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:none}
+h1,h2,h3{font-family:"Press Start 2P",monospace;font-weight:400;line-height:1.35;margin:0}
+h2{font-size:clamp(20px,3.4vw,32px);text-shadow:4px 4px 0 rgba(0,0,0,.6)}
+h3{font-size:18px;text-shadow:2px 2px 0 rgba(0,0,0,.6)}
 p{margin:0}
 a{color:var(--cy)}
 img,canvas{image-rendering:pixelated}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 
-/* pixel box: stepped corners via clip-path + inset bevel */
-.pbox{clip-path:polygon(0 var(--px),var(--px) var(--px),var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)))}
+/* stone game button */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:3px solid #000;background-color:#6f6f6f;background-image:var(--t-stone);background-size:64px;color:#fff;font:400 13px/1 "Press Start 2P",monospace;text-decoration:none;text-shadow:2px 2px 0 #3a3a3a;cursor:pointer;box-shadow:inset 3px 3px 0 rgba(255,255,255,.35),inset -3px -4px 0 rgba(0,0,0,.45)}
+.btn:hover{border-color:#fff;color:#ffffa0}
+.btn:active{box-shadow:inset -3px -3px 0 rgba(255,255,255,.3),inset 3px 4px 0 rgba(0,0,0,.45)}
+.btn.main{background-color:#9b5cf0;background-blend-mode:multiply}
+:focus-visible{outline:4px solid #ffff55;outline-offset:3px}
 
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:0;background:var(--panel);color:var(--ink);font:400 13px/1 "Press Start 2P",monospace;text-decoration:none;cursor:pointer;box-shadow:inset 4px 4px 0 rgba(255,255,255,.18),inset -4px -4px 0 rgba(0,0,0,.45)}
-.btn:hover{filter:brightness(1.15)}
-.btn:active{box-shadow:inset -4px -4px 0 rgba(255,255,255,.18),inset 4px 4px 0 rgba(0,0,0,.45)}
-.btn.main{background:var(--pur);color:#fff}
-.btn.cy{background:var(--cy);color:#06162e}
-:focus-visible{outline:4px solid var(--cy);outline-offset:4px}
+/* tooltip-style panel */
+.tip{background:rgba(16,0,24,.93);padding:24px;position:relative}
+.tip::before{content:"";position:absolute;inset:4px;border:3px solid;border-image:linear-gradient(#7c3aed,#3b0f7a) 1;pointer-events:none}
 
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:#0b0826;border-bottom:4px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:400 16px "Press Start 2P",monospace}
+/* nav as a hotbar */
+nav{position:sticky;top:0;z-index:5;background:rgba(10,8,20,.94);border-bottom:4px solid #000}
+nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:400 16px "Press Start 2P",monospace;text-shadow:2px 2px 0 #3b1580}
 .logo img{width:36px;height:36px}
-.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
-.links a{color:var(--dim);text-decoration:none;padding:10px 12px;font-size:20px;white-space:nowrap}
-.links a:hover{color:#fff;background:var(--panel)}
-.links a::before{content:"> ";color:transparent}
-.links a:hover::before{color:var(--cy)}
-nav .btn{min-height:40px;padding:0 14px;font-size:11px}
-@media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+.hotbar{display:flex;margin-left:auto;background:#000;padding:3px;gap:3px}
+.hotbar a{display:flex;align-items:center;gap:8px;padding:0 12px;height:42px;background:#2b2b2b;color:#ddd;text-decoration:none;font-size:19px;box-shadow:inset 2px 2px 0 #3d3d3d,inset -2px -2px 0 #1a1a1a;white-space:nowrap}
+.hotbar a i{font:400 9px "Press Start 2P",monospace;color:#888;font-style:normal}
+.hotbar a:hover{outline:3px solid #fff;outline-offset:-3px;color:#fff}
+nav .btn{min-height:42px;padding:0 14px;font-size:11px}
+@media(max-width:860px){.hotbar{display:none}nav .btn{margin-left:auto}}
 
-/* hero */
-.hero{position:relative;overflow:hidden;background:var(--bg)}
+/* hero: space over block terrain */
+.hero{position:relative;overflow:hidden;background:linear-gradient(#07051a 0%,#140a3a 70%,#2a1260 100%)}
 #stars{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;min-height:min(720px,88vh);padding-top:48px;padding-bottom:56px}
-.hero h1{font-size:clamp(34px,6.4vw,72px);text-shadow:4px 4px 0 #3b1580,8px 8px 0 #1b1458}
-.hero .tag{font-size:clamp(20px,2.4vw,24px);color:var(--dim);margin:24px 0 30px;max-width:28em}
-.ipbox{display:flex;align-items:center;gap:16px;min-height:60px;padding:0 8px 0 20px;border:0;background:#120d3a;color:#fff;font:400 clamp(12px,1.8vw,16px) "Press Start 2P",monospace;cursor:pointer;box-shadow:inset 0 0 0 4px var(--pur),inset 8px 8px 0 rgba(255,255,255,.06)}
-.ipbox span.c{font:400 11px "Press Start 2P",monospace;padding:12px;background:var(--cy);color:#06162e;box-shadow:inset 3px 3px 0 rgba(255,255,255,.35),inset -3px -3px 0 rgba(0,0,0,.3)}
-.status{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:26px;color:var(--dim);font-size:20px}
-.status b{color:#fff;font-weight:600}
-.dot{display:inline-block;width:12px;height:12px;background:#6b6890;margin-right:10px;vertical-align:0}
-.dot.on{background:var(--ok);box-shadow:0 0 0 3px #14532d}
-#nova{width:100%;max-width:520px;justify-self:center;aspect-ratio:1}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}#nova{max-width:300px;order:-1;margin-bottom:-12px}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;padding-top:56px;padding-bottom:24px}
+.hero h1{font-size:clamp(34px,6.4vw,72px);text-shadow:5px 5px 0 #3b1580,10px 10px 0 #1b1458}
+.hero .tag{font-size:clamp(20px,2.4vw,24px);color:var(--dim);margin:22px 0 26px;max-width:28em;text-shadow:2px 2px 0 #000}
+#nova{width:100%;max-width:480px;justify-self:center;aspect-ratio:1}
+#land{display:block;position:relative;width:100%;height:clamp(150px,19vw,240px)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}#nova{max-width:260px;order:-1;margin-bottom:-12px}}
 
-/* ground strip under hero, made of blocks */
-.blocks{height:32px;background:
-  linear-gradient(90deg,transparent 0 50%,rgba(0,0,0,.25) 50%) 0 0/32px 16px,
-  linear-gradient(0deg,#1b1458 0 50%,#2a1d7a 50%);border-bottom:4px solid #0b0826}
+/* multiplayer list entry */
+.entry{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:2px 14px;align-items:center;max-width:560px;width:100%;padding:10px;background:rgba(0,0,0,.65);border:3px solid #8a8a8a;cursor:pointer;color:#fff;font:inherit;text-align:left}
+.entry:hover{border-color:#fff}
+.entry img{grid-row:span 3;width:72px;height:72px;align-self:start}
+.entry .nm{font:400 14px "Press Start 2P",monospace}
+.entry .motd{grid-column:2/4;color:#c084fc;font-size:18px;line-height:1.3}
+.entry .motd b{color:#38bdf8;font-weight:600}
+.entry .ip{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:18px}
+.entry .ip em{font:400 9px "Press Start 2P",monospace;color:#ffff55;font-style:normal}
+.ping{display:flex;align-items:flex-end;gap:2px;height:16px;justify-self:end}
+.ping i{width:4px;background:#444}
+.ping i:nth-child(1){height:4px}.ping i:nth-child(2){height:7px}.ping i:nth-child(3){height:10px}.ping i:nth-child(4){height:13px}.ping i:nth-child(5){height:16px}
+.ping.on i{background:#22c55e}
+.count{margin-top:12px;font-size:19px;color:#aaa;text-shadow:2px 2px 0 #000}
+.count b{color:#fff;font-weight:600}
 
-/* sections */
-section{padding:88px 0}
-.lead{color:var(--dim);font-size:21px;max-width:38em;margin-top:18px}
-.servers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:44px}
-.srv{background:var(--deep);padding:28px;box-shadow:inset 0 0 0 4px var(--line)}
-.srv .art{display:block;width:calc(100% + 56px);height:160px;margin:-28px -28px 26px}
-.srv ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.srv li{padding-left:28px;position:relative;color:var(--dim)}
+/* dig-down layers */
+.layer{position:relative;padding:84px 0;background-size:64px 64px;border-top:4px solid #000}
+.layer::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--dark,.45));pointer-events:none}
+.layer>.wrap{position:relative}
+.depth{position:absolute;right:20px;top:18px;font:400 10px "Press Start 2P",monospace;color:rgba(255,255,255,.7);text-shadow:2px 2px 0 #000;z-index:1}
+#servers{background-image:var(--t-dirt);--dark:.5;border-top:0}
+#ranks{background-image:var(--t-stone);--dark:.55}
+#rules{background-image:var(--t-deep);--dark:.3}
+#discord{background-image:var(--t-amethyst);--dark:.35}
+footer{background-image:var(--t-bedrock);--dark:.55;padding:44px 0 56px;color:#bbb;font-size:17px}
+.lead{color:var(--dim);font-size:21px;max-width:38em;margin-top:18px;text-shadow:2px 2px 0 #000}
+
+.servers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:40px}
+.srv{padding:0}
+.srv .art{display:block;width:100%;height:160px}
+.srv .body{padding:22px 26px 26px}
+.srv ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.srv li{padding-left:26px;position:relative;color:var(--dim)}
 .srv li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;background:var(--cy);box-shadow:inset -4px -4px 0 #0284c7}
-.srv .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.chip{font-size:18px;padding:4px 12px;background:var(--panel);color:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.srv .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chip{font-size:18px;padding:2px 10px;background:#000;color:#ffff55;border:2px solid #555}
 
 /* ranks */
-#ranks{background:var(--deep)}
-.ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:16px;margin-top:44px}
-.tier{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;align-items:center;padding:20px;background:#0a0724;box-shadow:inset 0 0 0 4px var(--rc,var(--line)),inset 8px 8px 0 rgba(255,255,255,.04)}
-.tier .gem{grid-row:span 2;width:56px;height:56px;color:var(--rc)}
+.ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:16px;margin-top:40px}
+.tier{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;align-items:center}
+.tier .gem{grid-row:span 2;width:64px;height:64px;padding:8px;background:#8b8b8b;box-shadow:inset 3px 3px 0 #373737,inset -3px -3px 0 #fff;color:var(--rc)}
 .tier .gem svg{display:block;width:100%;height:100%}
-.tier small{font:400 10px "Press Start 2P",monospace;color:var(--dim)}
-.tier .nm{font:400 17px/1.3 "Press Start 2P",monospace;color:var(--rc)}
-.tier p{grid-column:1/-1;margin-top:10px;color:var(--dim);font-size:19px}
-.pips{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:12px}
-.pips i{height:10px;background:#1d1750}
-.pips i.on{background:var(--rc)}
-/* shimmer = a bright band sweeps across; switch = the base colour flips between two */
-.fx .nm{background-color:var(--a);background-image:linear-gradient(100deg,transparent 35%,var(--h) 45% 55%,transparent 65%);background-size:300% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 2.4s steps(12) infinite,flip 3s steps(1) infinite}
+.tier small{font:400 10px "Press Start 2P",monospace;color:#aaa}
+.tier .nm{font:400 17px/1.3 "Press Start 2P",monospace;color:var(--rc);text-shadow:2px 2px 0 rgba(0,0,0,.5)}
+.tier p{grid-column:1/-1;color:var(--dim)}
+.tier .say{grid-column:1/-1;margin-top:10px;font-size:18px;background:rgba(0,0,0,.45);padding:2px 8px;color:#fff}
+.pips{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin-top:12px;padding:3px;background:#000}
+.pips i{height:10px;background:#2a2a2a}
+.pips i.on{background:var(--rc);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.fx{--rc:var(--a)}
+.fx .nm{text-shadow:none;background-color:var(--a);background-image:linear-gradient(100deg,transparent 35%,var(--h) 45% 55%,transparent 65%);background-size:300% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 2.4s steps(12) infinite,flip 3s steps(1) infinite}
 .fx .gem,.fx .pips i.on{animation:flipc 3s steps(1) infinite}
 .fx .pips i.on{background:currentColor;color:var(--a)}
-.fx{--rc:var(--a)}
-.fx.outline .pips i.on{box-shadow:inset 0 0 0 2px #a855f7}
 .fx.outline .nm{filter:drop-shadow(1px 0 0 var(--o)) drop-shadow(-1px 0 0 var(--o)) drop-shadow(0 1px 0 var(--o)) drop-shadow(0 -1px 0 var(--o))}
-.fx.top{animation:bgflip 3s steps(1) infinite;box-shadow:inset 0 0 0 4px var(--a),0 0 0 4px #0a0724,0 0 0 8px var(--b)}
+.fx.outline .pips i.on{box-shadow:inset 0 0 0 2px #a855f7}
+.fx.top::before{border-image:linear-gradient(var(--a),var(--b)) 1}
 @keyframes sweep{from{background-position:150% 0}to{background-position:-150% 0}}
 @keyframes flip{50%{background-color:var(--b)}}
 @keyframes flipc{0%{color:var(--a)}50%{color:var(--b)}}
-@keyframes bgflip{0%{background:#000}50%{background:#1e0b3a}}
-.storeRow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:44px}
-.note{font-size:18px;color:var(--dim)}
+.storeRow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:40px}
+.note{font-size:18px;color:var(--dim);text-shadow:2px 2px 0 #000}
 
-/* rules */
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 24px;margin:40px 0 0;padding:0;list-style:none;counter-reset:r}
-.rules li{counter-increment:r;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:18px;background:var(--deep);box-shadow:inset 0 0 0 4px var(--line)}
-.rules li::before{content:counter(r);display:grid;place-items:center;width:40px;height:40px;font:400 14px "Press Start 2P",monospace;background:var(--pur);color:#fff;box-shadow:inset 4px 4px 0 rgba(255,255,255,.25),inset -4px -4px 0 rgba(0,0,0,.35)}
-.rules strong{display:block;font-size:21px;font-weight:700}
-.rules span{color:var(--dim)}
+/* rules as chat */
+.chat{margin-top:36px;max-width:880px;background:rgba(0,0,0,.62);padding:14px 18px;display:grid;gap:6px}
+.chat p{font-size:20px;line-height:1.4;text-shadow:2px 2px 0 #222}
+.chat .who{color:#ff5555}
+.chat b{color:#ffff55;font-weight:600}
+.chat .sys{color:#aaa}
+.chatin{margin-top:6px;max-width:880px;background:rgba(0,0,0,.62);padding:8px 18px;color:#aaa;font-size:20px}
+.chatin span{animation:blink 1s steps(1) infinite;color:#fff}
+@keyframes blink{50%{opacity:0}}
 
 /* discord */
-.discord{background:#3b1580;border-top:4px solid #5b21b6;border-bottom:4px solid #1e0b47}
-.discord .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
-.discord p{color:#e2dcff;font-size:21px;margin-top:16px;max-width:34em}
+#discord .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+#discord p{color:#f3e8ff;font-size:21px;margin-top:16px;max-width:34em;text-shadow:2px 2px 0 #000}
 
-footer{padding:40px 0 56px;color:var(--dim);font-size:17px;border-top:4px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer{position:relative;border-top:4px solid #000;background-size:64px 64px}
+footer::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
+footer .wrap{position:relative;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer img{max-width:100%;height:auto}
 
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,0);opacity:0;background:#fff;color:#07051a;font:400 12px "Press Start 2P",monospace;padding:14px 18px;pointer-events:none;z-index:9;box-shadow:inset -4px -4px 0 #b3acdf}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);opacity:0;z-index:9;pointer-events:none;font:400 12px "Press Start 2P",monospace;color:#ffff55;text-shadow:2px 2px 0 #3f3f00;background:rgba(16,0,24,.95);padding:16px 20px;border:3px solid #7c3aed}
 .toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
 </style>
@@ -134,13 +151,13 @@ footer img{max-width:100%;height:auto}
 <nav>
   <div class="wrap">
     <a class="logo" href="#top"><img src="assets/icon.png" alt="">Minova</a>
-    <div class="links">
-      <a href="#servers">Servers</a>
-      <a href="#ranks">Ranks</a>
-      <a href="#rules">Rules</a>
-      <a href="#discord">Discord</a>
+    <div class="hotbar">
+      <a href="#servers"><i>1</i>Servers</a>
+      <a href="#ranks"><i>2</i>Ranks</a>
+      <a href="#rules"><i>3</i>Rules</a>
+      <a href="#discord"><i>4</i>Discord</a>
     </div>
-    <a class="btn main pbox" id="navStore" href="https://store.minovamc.net">Store</a>
+    <a class="btn main" id="navStore" href="https://store.minovamc.net">Store</a>
   </div>
 </nav>
 
@@ -150,26 +167,27 @@ footer img{max-width:100%;height:auto}
     <div>
       <h1>MINOVA</h1>
       <p class="tag">A Minecraft Java network born from a supernova. Hang out in the Lobby, then build something that lasts in Survival.</p>
-      <button class="ipbox pbox" id="copyIp" type="button" aria-label="Copy server address">
-        <span id="ipText">play.minovamc.net</span><span class="c">COPY</span>
+      <button class="entry" id="copyIp" type="button" aria-label="Copy server address">
+        <img src="assets/icon.png" alt="">
+        <span class="nm">Minova</span>
+        <span class="ping" id="ping"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="motd">Survival under a <b>supernova</b> sky</span>
+        <span class="ip"><span id="ipText">play.minovamc.net</span><em>CLICK TO COPY</em></span>
       </button>
-      <div class="status" aria-live="polite">
-        <span><i class="dot" id="dot"></i><b id="st">Checking server…</b></span>
-        <span>Players <b id="pl">–</b></span>
-        <span>Version <b>Java 26.3</b></span>
-      </div>
+      <p class="count" aria-live="polite"><b id="pl">Checking</b> <span id="st">server status…</span> · Java 26.3</p>
     </div>
     <canvas id="nova" width="64" height="64" role="img" aria-label="A pixel-art supernova"></canvas>
   </div>
+  <canvas id="land" aria-hidden="true"></canvas>
 </header>
-<div class="blocks" aria-hidden="true"></div>
 
-<section id="servers">
+<section class="layer" id="servers">
+  <span class="depth">Y 62 · Dirt</span>
   <div class="wrap">
     <h2>Two worlds, one address</h2>
     <p class="lead">Every player lands in the Lobby first. From there, step through to Survival whenever you're ready.</p>
     <div class="servers">
-      <article class="srv pbox">
+      <article class="srv tip">
         <svg class="art" viewBox="0 0 100 40" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
           <rect width="100" height="40" fill="#1a1050"/>
           <rect x="78" y="6" width="8" height="8" fill="#f0abfc"/><rect x="80" y="4" width="4" height="12" fill="#f0abfc"/><rect x="76" y="8" width="12" height="4" fill="#f0abfc"/>
@@ -177,76 +195,78 @@ footer img{max-width:100%;height:auto}
           <path d="M0 28h8v-4h8v-4h8v6h8v-8h8v6h8v-2h8v6h8v-4h8v2h8v-6h8v4h4V40H0Z" fill="#2e1d78"/>
           <path d="M0 34h12v-2h12v-2h12v2h12v-4h12v2h12v2h12v-2h16V40H0Z" fill="#16a34a"/>
           <rect y="36" width="100" height="4" fill="#5b3a1e"/>
-          <rect x="22" y="20" width="6" height="10" fill="#7c3aed"/><rect x="20" y="16" width="10" height="6" fill="#a855f7"/>
+          <rect x="22" y="22" width="3" height="10" fill="#6b4423"/><rect x="17" y="14" width="13" height="9" fill="#15803d"/><rect x="19" y="11" width="9" height="4" fill="#16a34a"/>
         </svg>
-        <h3>Survival</h3>
-        <ul>
-          <li>Classic survival on the latest Minecraft release</li>
-          <li>Build a base, team up with friends, explore far out</li>
-          <li>Staff who are around to help when something goes wrong</li>
-        </ul>
-        <div class="meta"><span class="chip">Java 26.3</span><span class="chip">/server survival</span></div>
+        <div class="body">
+          <h3>Survival</h3>
+          <ul>
+            <li>Classic survival on the latest Minecraft release</li>
+            <li>Build a base, team up with friends, explore far out</li>
+            <li>Staff who are around to help when something goes wrong</li>
+          </ul>
+          <div class="meta"><span class="chip">Java 26.3</span><span class="chip">/server survival</span></div>
+        </div>
       </article>
-      <article class="srv pbox">
+      <article class="srv tip">
         <svg class="art" viewBox="0 0 100 40" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
           <rect width="100" height="40" fill="#0b2a52"/>
           <rect x="12" y="8" width="1" height="1" fill="#fff"/><rect x="86" y="6" width="1" height="1" fill="#fff"/><rect x="74" y="16" width="1" height="1" fill="#f0abfc"/>
           <rect x="14" y="34" width="72" height="6" fill="#163a72"/>
           <rect x="34" y="18" width="32" height="16" fill="#1f4d8f"/>
           <path d="M32 18h4v-2h4v-2h4v-2h4v-2h4v2h4v2h4v2h4v2h4v2H32Z" fill="#a855f7"/>
-          <rect x="46" y="24" width="8" height="10" fill="#38bdf8"/>
+          <rect x="46" y="24" width="8" height="10" fill="#7c3aed"/><rect x="47" y="25" width="6" height="9" fill="#c084fc" opacity=".8"/>
           <rect x="38" y="22" width="4" height="4" fill="#38bdf8"/><rect x="58" y="22" width="4" height="4" fill="#38bdf8"/>
         </svg>
-        <h3>Lobby</h3>
-        <ul>
-          <li>Your spawn point every time you join</li>
-          <li>Portals and menus that take you to each server</li>
-          <li>A good place to meet people before you set off</li>
-        </ul>
-        <div class="meta"><span class="chip">Hub</span><span class="chip">/server lobby</span></div>
+        <div class="body">
+          <h3>Lobby</h3>
+          <ul>
+            <li>Your spawn point every time you join</li>
+            <li>Portals and menus that take you to each server</li>
+            <li>A good place to meet people before you set off</li>
+          </ul>
+          <div class="meta"><span class="chip">Hub</span><span class="chip">/server lobby</span></div>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="ranks">
+<section class="layer" id="ranks">
+  <span class="depth">Y 20 · Stone</span>
   <div class="wrap">
     <h2>Ranks that climb to Supernova</h2>
     <p class="lead">Ranks add cosmetics and convenience. They never sell an advantage over other players.</p>
     <div class="ladder" id="ladder"></div>
     <div class="storeRow">
-      <a class="btn main pbox" id="storeBtn" href="https://store.minovamc.net">Visit the store</a>
+      <a class="btn main" id="storeBtn" href="https://store.minovamc.net">Visit the store</a>
       <span class="note">Store opening soon. Rank perks may still change.</span>
     </div>
   </div>
 </section>
 
-<section id="rules">
+<section class="layer" id="rules">
+  <span class="depth">Y -30 · Deepslate</span>
   <div class="wrap">
     <h2>Rules</h2>
     <p class="lead">Short and simple. Staff have the final say, and breaking these can get you muted, kicked or banned.</p>
-    <ol class="rules">
-      <li class="pbox"><div><strong>Be respectful</strong><span>No harassment, hate speech or bullying, in game or on Discord.</span></div></li>
-      <li class="pbox"><div><strong>No cheating</strong><span>No hacked clients, x-ray or unfair mods. Performance and visual mods are fine.</span></div></li>
-      <li class="pbox"><div><strong>No griefing or stealing</strong><span>Leave other players' builds and items alone.</span></div></li>
-      <li class="pbox"><div><strong>No exploits</strong><span>Found a bug or dupe? Report it to staff instead of using it.</span></div></li>
-      <li class="pbox"><div><strong>Keep chat clean</strong><span>No spam, advertising or inappropriate content.</span></div></li>
-      <li class="pbox"><div><strong>Stay safe</strong><span>Never share passwords or personal info, and never ask others for theirs.</span></div></li>
-    </ol>
+    <div class="chat" id="chat"></div>
+    <div class="chatin">&gt; <span>_</span></div>
   </div>
 </section>
 
-<section class="discord" id="discord">
+<section class="layer" id="discord">
+  <span class="depth">Y -50 · Amethyst</span>
   <div class="wrap">
     <div>
       <h2>Join the Discord</h2>
       <p>Announcements, events, support tickets and a place to show off what you've built.</p>
     </div>
-    <a class="btn pbox" id="discordBtn" href="#discord">Coming soon</a>
+    <a class="btn" id="discordBtn" href="#discord">Coming soon</a>
   </div>
 </section>
 
-<footer>
+<footer class="layer">
+  <span class="depth">Y -64 · Bedrock</span>
   <div class="wrap">
     <img src="assets/banner.png" width="468" height="60" alt="Minova, play.minovamc.net">
     <div>© <span id="yr">2026</span> Minova. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div>
@@ -262,7 +282,8 @@ footer img{max-width:100%;height:auto}
   const DISCORD_URL = "";                       // paste your invite, e.g. https://discord.gg/xxxx
   const STORE_URL = "https://store.minovamc.net";
   // [name, perk, color]  or  [name, perk, {a, b, h, o}] for ranks that shimmer and switch:
-  // a and b are the two colors it switches between, h is the shimmer color, o is an optional outline
+  // a and b are the two colors it switches between, h is the shimmer color, o is an optional outline,
+  // name is the player-name color shown after the tag
   const RANKS = [
     ["VIP",       "Starter cosmetics",              "#22c55e"],
     ["MVP",       "More cosmetics and /hat",        "#60a5fa"],
@@ -270,12 +291,39 @@ footer img{max-width:100%;height:auto}
     ["LUNAR",     "Extra homes",                    "#f8fafc"],
     ["ECLIPSE",   "Particle effects",               "#b91c1c"],
     ["NEBULA",    "Bigger backpacks",               "#fbbf24"],
-    ["NOVA",      "Exclusive pets",                 { a: "#ffffff", b: "#a855f7", h: "#d8b4fe" }],
-    ["SUPERNOVA", "Everything, plus a glowing tag", { a: "#a855f7", b: "#0b0014", h: "#e9d5ff", o: "#e9d5ff" }]
+    ["NOVA",      "Exclusive pets",                 { a: "#f8fafc", b: "#c084fc", h: "#ffffff", name: "#c084fc" }],
+    ["SUPERNOVA", "Everything, plus a glowing tag", { a: "#a855f7", b: "#3f3f46", h: "#e9d5ff", o: "#e9d5ff", name: "#a855f7" }]
+  ];
+  const RULES = [
+    ["Be respectful", "No harassment, hate speech or bullying, in game or on Discord."],
+    ["No cheating", "No hacked clients, x-ray or unfair mods. Performance and visual mods are fine."],
+    ["No griefing or stealing", "Leave other players' builds and items alone."],
+    ["No exploits", "Found a bug or dupe? Report it to staff instead of using it."],
+    ["Keep chat clean", "No spam, advertising or inappropriate content."],
+    ["Stay safe", "Never share passwords or personal info, and never ask others for theirs."]
   ];
   // ======================
 
   const $ = id => document.getElementById(id);
+
+  // ---- procedural block textures (16x16, scaled up) ----
+  function rng(seed) { return () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296; }
+  function tex(pal, seed, extra) {
+    const c = document.createElement("canvas"); c.width = c.height = 16;
+    const x = c.getContext("2d"), r = rng(seed);
+    for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) { x.fillStyle = pal[Math.floor(r() * pal.length)]; x.fillRect(i, j, 1, 1); }
+    if (extra) extra(x, r);
+    return `url(${c.toDataURL()})`;
+  }
+  const blob = (cols, n) => (x, r) => { for (let k = 0; k < n; k++) { const i = r() * 14 | 0, j = r() * 14 | 0; x.fillStyle = cols[k % cols.length]; x.fillRect(i, j, 2, 2); x.fillRect(i + 1, j + 1, 1, 1); } };
+  const rs = document.documentElement.style;
+  rs.setProperty("--t-stone", tex(["#7a7a7a", "#6e6e6e", "#828282", "#747474", "#686868", "#8a8a8a"], 7, blob(["#5c5c5c"], 4)));
+  rs.setProperty("--t-dirt", tex(["#79553a", "#6c4a32", "#8a6142", "#5e3f2a", "#734f36"], 11, blob(["#4f3524", "#9a7050"], 5)));
+  rs.setProperty("--t-deep", tex(["#3a3a44", "#34343d", "#404049", "#2e2e36", "#45454f"], 23, x => { x.fillStyle = "#26262d"; for (let j = 0; j < 16; j += 4) x.fillRect(0, j, 16, 1); }));
+  rs.setProperty("--t-amethyst", tex(["#6d3fb5", "#7c4bc6", "#5b2f9c", "#8f5fdc", "#4c2585"], 31, blob(["#c9a3ff", "#b07cf0"], 4)));
+  rs.setProperty("--t-bedrock", tex(["#575757", "#3a3a3a", "#2a2a2a", "#6b6b6b", "#1f1f1f", "#4a4a4a"], 41));
+
+  // ---- page content ----
   const toast = $("toast");
   let tt;
   const say = msg => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 1800); };
@@ -283,20 +331,23 @@ footer img{max-width:100%;height:auto}
   $("ipText").textContent = IP;
   $("yr").textContent = new Date().getFullYear();
   $("storeBtn").href = $("navStore").href = STORE_URL;
-  if (DISCORD_URL) { const d = $("discordBtn"); d.href = DISCORD_URL; d.textContent = "Join Discord"; d.classList.add("cy"); }
+  if (DISCORD_URL) { const d = $("discordBtn"); d.href = DISCORD_URL; d.textContent = "Join Discord"; d.classList.add("main"); }
 
   const GEM = '<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1h1z"/><path fill="#fff" opacity=".7" d="M2 1h1v1h-1zM1 2h1v1h-1z"/><path fill="#000" opacity=".3" d="M4 5h1v-1h1v-1h1v1h-1v1h-1v1h-1z"/></svg>';
   $("ladder").innerHTML = RANKS.map(([n, perk, c], i) => {
     const fx = typeof c === "object";
     const style = fx ? `--a:${c.a};--b:${c.b};--h:${c.h};--o:${c.o || "transparent"}` : `--rc:${c}`;
-    const cls = "tier pbox" + (fx ? " fx" : "") + (fx && c.o ? " outline" : "") + (i === RANKS.length - 1 ? " top" : "");
+    const cls = "tier tip" + (fx ? " fx" : "") + (fx && c.o ? " outline" : "") + (i === RANKS.length - 1 ? " top" : "");
     const pips = RANKS.map((_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("");
     return `<div class="${cls}" style="${style}"><div class="gem">${GEM}</div>` +
-      `<small>Tier ${i + 1}</small><div class="nm">${n}</div><p>${perk}</p><div class="pips">${pips}</div></div>`;
+      `<small>Tier ${i + 1}</small><div class="nm">${n}</div><div class="say"><span style="color:${fx ? c.name || c.a : c}">Player</span>: hello!</div><p>${perk}</p><div class="pips">${pips}</div></div>`;
   }).join("");
 
+  $("chat").innerHTML = `<p class="sys">[Server] Welcome to Minova! Please read the rules.</p>` +
+    RULES.map(([t, d], i) => `<p><span class="who">[Staff]</span> <b>${i + 1}. ${t}:</b> ${d}</p>`).join("");
+
   $("copyIp").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(IP); say("Copied!"); }
+    try { await navigator.clipboard.writeText(IP); say("Copied to clipboard!"); }
     catch (e) {
       const r = document.createRange(); r.selectNodeContents($("ipText"));
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
@@ -308,17 +359,12 @@ footer img{max-width:100%;height:auto}
     try {
       const res = await fetch("https://api.mcsrvstat.us/3/" + IP);
       const d = await res.json();
-      if (d.online) {
-        $("dot").classList.add("on");
-        $("st").textContent = "Online";
-        $("pl").textContent = (d.players?.online ?? 0) + " / " + (d.players?.max ?? "?");
-      } else {
-        $("dot").classList.remove("on");
-        $("st").textContent = "Offline";
-        $("pl").textContent = "0";
-      }
+      $("ping").classList.toggle("on", !!d.online);
+      $("pl").textContent = d.online ? (d.players?.online ?? 0) + "/" + (d.players?.max ?? "?") : "Offline";
+      $("st").textContent = d.online ? "players online" : "right now";
     } catch (e) {
-      $("st").textContent = "Status unavailable";
+      $("pl").textContent = "Status";
+      $("st").textContent = "unavailable";
     }
   }
   status();
@@ -326,7 +372,7 @@ footer img{max-width:100%;height:auto}
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // pixel supernova, drawn on a 64x64 grid and scaled up
+  // ---- pixel supernova ----
   const nv = $("nova"), nx = nv.getContext("2d");
   const PAL = ["#2e1065", "#6d28d9", "#a855f7", "#38bdf8", "#bae6fd", "#ffffff"];
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => v / 16 - .5);
@@ -344,14 +390,49 @@ footer img{max-width:100%;height:auto}
       nx.fillStyle = PAL[Math.min(k, PAL.length) - 1];
       nx.fillRect(x, y, 1, 1);
     }
-    // orbiting block
     const oa = rot * 2 * Math.PI * 3, ox = Math.round(c + Math.cos(oa) * 27), oy = Math.round(c + Math.sin(oa) * 9);
     nx.fillStyle = "#f0abfc"; nx.fillRect(ox - 1, oy - 1, 3, 3);
   }
 
-  // pixel starfield
+  // ---- block terrain at the bottom of the hero ----
+  const ld = $("land"), lx = ld.getContext("2d");
+  const B = 8;
+  function land() {
+    const W = Math.ceil(ld.clientWidth / 3), H = Math.ceil(ld.clientHeight / 3);
+    ld.width = W; ld.height = H;
+    const r = rng(5), cols = Math.ceil(W / B), rows = Math.ceil(H / B);
+    const grassT = ["#5fae3a", "#559e33", "#6bbd44", "#4f9230"], dirtT = ["#79553a", "#6c4a32", "#8a6142", "#5e3f2a"], stoneT = ["#7a7a7a", "#6e6e6e", "#828282", "#686868"];
+    const logT = ["#6b4423", "#5a3a1e", "#7a4f2a"], leafT = ["#2f7d32", "#256b28", "#3a8f3d", "#1f5e22"];
+    const tops = [];
+    const amp = Math.min(1, rows / 10);
+    for (let i = 0; i < cols; i++) tops.push(Math.min(rows - 2, Math.max(4, Math.round(rows * .64 + (Math.sin(i * .35) * 1.3 + Math.sin(i * .11 + 1) * 1.6) * amp))));
+    const block = (bx, by, pal, ore) => {
+      for (let j = 0; j < B; j++) for (let i = 0; i < B; i++) { lx.fillStyle = pal[Math.floor(r() * pal.length)]; lx.fillRect(bx * B + i, by * B + j, 1, 1); }
+      if (ore) { lx.fillStyle = ore; for (let k = 0; k < 4; k++) lx.fillRect(bx * B + 1 + (r() * 5 | 0), by * B + 1 + (r() * 5 | 0), 2, 2); }
+    };
+    for (let i = 0; i < cols; i++) for (let j = tops[i]; j < rows; j++) {
+      const d = j - tops[i];
+      if (d === 0) {
+        block(i, j, dirtT);
+        lx.fillStyle = grassT[0]; lx.fillRect(i * B, j * B, B, 3);
+        for (let k = 0; k < B; k++) if (r() < .5) { lx.fillStyle = grassT[1 + (r() * 3 | 0)]; lx.fillRect(i * B + k, j * B + 3, 1, 1 + (r() * 2 | 0)); }
+      } else if (d < 3) block(i, j, dirtT);
+      else block(i, j, stoneT, r() < .1 ? (r() < .5 ? "#c084fc" : "#38bdf8") : null);
+    }
+    for (const t of cols < 40 ? [.15, .8] : [.07, .3, .62, .9]) {
+      const i = Math.floor(cols * t), g = tops[i];
+      if (g === undefined) continue;
+      for (let dx = -2; dx <= 2; dx++) for (let dy = 3; dy <= 5; dy++) {
+        if (Math.abs(dx) === 2 && dy === 5) continue;
+        block(i + dx, g - dy, leafT);
+      }
+      for (let h = 1; h <= 3; h++) block(i, g - h, logT);
+    }
+  }
+
+  // ---- pixel starfield ----
   const cv = $("stars"), cx = cv.getContext("2d");
-  const S = 4; // size of one pixel on screen
+  const S = 4;
   let W = 0, H = 0, stars = [];
   function size() {
     W = Math.ceil(cv.clientWidth / S); H = Math.ceil(cv.clientHeight / S);
@@ -373,7 +454,7 @@ footer img{max-width:100%;height:auto}
     cx.globalAlpha = 1;
   }
 
-  const ro = new ResizeObserver(() => { size(); sky(0); });
+  const ro = new ResizeObserver(() => { size(); sky(0); land(); });
   ro.observe(cv);
   nova(0);
   if (!still) {
